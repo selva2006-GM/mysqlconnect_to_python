@@ -1,0 +1,28 @@
+// pip install find_dotenv
+// pip install mysql
+// pip install os
+
+
+from dotenv import find_dotenv, load_dotenv
+import os
+from mysql import connector
+
+load_dotenv(find_dotenv())
+
+Username = os.environ.get("USER")
+pwd = os.environ.get("PWD")
+try:
+
+    connection = connector.connect(host = "localhost", user = Username, password = pwd)
+    print("connected to mysql")
+except BaseException:
+    print("Error")
+
+cursor = connection.cursor()
+
+
+cursor.execute("show databases")
+
+data = cursor.fetchall()
+print(data)
+
